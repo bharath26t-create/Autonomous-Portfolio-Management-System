@@ -1,0 +1,44 @@
+[project]
+name = "yubi-challenge-ps5"
+version = "1.0.0"
+description = "Autonomous Multi-Agent Portfolio Management System with Zero-Trust Compliance Guardrails"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "click==8.4.2",
+    "numpy==2.4.2",
+    "pydantic==2.13.4",
+    "python-json-logger==4.2.0",
+    "scipy==1.18.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "hypothesis==6.130.0",
+    "pytest==8.3.5",
+    "ruff==0.11.0",
+]
+
+[project.scripts]
+yubi-pms = "src.main:cli"
+
+[build-system]
+requires = ["setuptools==75.8.2", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
